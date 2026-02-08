@@ -1,0 +1,127 @@
+{
+  "name": "python-debug-extension",
+  "displayName": "Python Debug Extension (C++ DAP)",
+  "description": "A Python debugger using a C++ Debug Adapter Protocol server",
+  "version": "0.0.1",
+  "publisher": "your-publisher-name",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Debuggers"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "debuggers": [
+      {
+        "type": "python-cpp-dap",
+        "label": "Python Debug (C++ DAP)",
+        "languages": ["python"],
+        "program": "./out/debugAdapter/descriptor.js",
+        "runtime": "node",
+        "configurationAttributes": {
+          "launch": {
+            "required": [
+              "program"
+            ],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "Absolute path to the Python script to debug",
+                "default": "${file}"
+              },
+              "pythonPath": {
+                "type": "string",
+                "description": "Absolute path to the Python interpreter",
+                "default": "python3"
+              },
+              "cwd": {
+                "type": "string",
+                "description": "Absolute path to the working directory",
+                "default": "${workspaceFolder}"
+              },
+              "args": {
+                "type": "array",
+                "description": "Command line arguments passed to the program",
+                "default": [],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "description": "Automatically stop after launch",
+                "default": false
+              },
+              "showReturnValue": {
+                "type": "boolean",
+                "description": "Show return values of functions",
+                "default": false
+              },
+              "console": {
+                "type": "string",
+                "enum": [
+                  "internalConsole",
+                  "integratedTerminal",
+                  "externalTerminal"
+                ],
+                "description": "Where to launch the debug console",
+                "default": "integratedTerminal"
+              }
+            }
+          },
+          "attach": {
+            "properties": {
+              "port": {
+                "type": "number",
+                "description": "Port to attach to",
+                "default": 5678
+              },
+              "host": {
+                "type": "string",
+                "description": "Host to attach to",
+                "default": "localhost"
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "name": "Python Debug: Current File",
+            "type": "python-cpp-dap",
+            "request": "launch",
+            "program": "${file}",
+            "console": "integratedTerminal"
+          }
+        ],
+        "configurationSnippets": [
+          {
+            "label": "Python Debug: Current File",
+            "description": "Debug the currently active Python file",
+            "body": {
+              "name": "Python Debug: Current File",
+              "type": "python-cpp-dap",
+              "request": "launch",
+              "program": "^\"\\${file}\"",
+              "console": "integratedTerminal"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.0.0"
+  }
+}

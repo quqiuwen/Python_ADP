@@ -1,0 +1,57 @@
+# Build directories
+build/
+cmake-build-*/
+bin/
+lib/
+
+# VSCode
+.vscode/
+*.vsix
+
+# Compiled files
+*.o
+*.so
+*.dylib
+*.dll
+*.exe
+
+# Logs
+logs/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+.Python
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.cmake
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+npm-cache/
+
+# Test outputs
+test_output/
